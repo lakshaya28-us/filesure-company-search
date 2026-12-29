@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FileSure | Company Search</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PapaParse: Read CSV data -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Fuse.js: Fuzzy search -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">FileSure</div>
+        <span class="header-label">Company Registry</span>
+    </header>
+
+    <!-- Main Section -->
+    <main class="container">
+
+        <section class="hero">
+            <h1>Find a Company</h1>
+            <p>
+                Search companies by name, former name,
+                or company registration number.
+            </p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Enter company name or registration number..."
+                    autocomplete="off"
+                >
+
+                <button id="searchButton">Search</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <div class="filter-group">
+                    <label for="stateFilter">State</label>
+                    <select id="stateFilter">
+                        <option value="">All States</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="statusFilter">Company Status</label>
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                    </select>
+                </div>
+
+                <button id="clearButton" type="button">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+
+            <div class="results-header">
+                <h2>Search Results</h2>
+
+                <span id="resultCount">Loading companies...</span>
+            </div>
+
+            <div id="resultsContainer">
+                <!-- Company results will appear here -->
+            </div>
+
+            <div id="emptyMessage" class="empty-message" hidden>
+                <h3>No companies found</h3>
+                <p>
+                    Try checking your spelling, using fewer words,
+                    or clearing your filters.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Download Section -->
+        <section class="download-section">
+
+            <div>
+                <h3>Company Dataset</h3>
+                <p>Download the complete company list in CSV format.</p>
+            </div>
+
+            <button id="downloadButton">
+                Download CSV
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>FileSure Company Search | Company Registry</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
